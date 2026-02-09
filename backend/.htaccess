@@ -1,0 +1,38 @@
+# Configuración para Phusion Passenger en WNPower/cPanel
+PassengerEnabled On
+PassengerAppType node
+PassengerStartupFile app.js
+
+# La ruta se configura automáticamente por Passenger
+# Si necesitas especificar manualmente, usar ruta absoluta del servidor:
+# PassengerAppRoot /home/TU_USUARIO/api.mercadoturismo.ar
+
+# Variables de entorno (ajusta estos valores según tu servidor)
+SetEnv NODE_ENV production
+# NO especificar PORT - Passenger lo asigna automáticamente
+
+# CORS se maneja en Express (src/index.js) - NO configurar aquí para evitar conflictos
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Logging para debug
+PassengerLogLevel 3
+
+# Proteger archivos sensibles
+<Files .env>
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files .env.*>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Comprimir respuestas
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>

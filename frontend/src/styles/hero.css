@@ -1,0 +1,641 @@
+/* Hero Section - Identidad Mercado Turismo */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 70px); /* Mínimo altura pantalla menos navbar */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-primary);
+  padding: 0;
+  background: linear-gradient(
+    135deg,
+    var(--color-blue-light) 0%,
+    var(--bg-white) 100%
+  );
+}
+
+/* Primera sección del hero con searchbox */
+.hero-section-1 {
+  margin-top: 70px; /* Espacio para el navbar */
+  padding-bottom: 0;
+  position: relative;
+}
+
+/* Fade suave en la parte inferior de la primera sección */
+.hero-section-1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 40%,
+    rgba(255, 255, 255, 0.8) 70%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Segunda sección del hero con servicios destacados */
+.hero-section-2 {
+  margin-top: -120px; /* Mayor overlap para transición más suave */
+  padding-top: 150px;
+  padding-bottom: 4rem;
+  min-height: 90vh;
+  position: relative;
+}
+
+/* Fade suave en la parte superior de la segunda sección */
+.hero-section-2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.8) 30%,
+    rgba(255, 255, 255, 0.4) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-video,
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+/* Imagen más prominente en la segunda sección */
+.hero-section-2 .hero-image {
+  opacity: 0.5;
+  object-position: center center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.7) 90%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
+  z-index: 1;
+}
+
+/* Overlay más sutil en la segunda sección */
+.hero-section-2 .hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.7) 10%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.7) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 2rem 2rem 4rem;
+  animation: fadeInUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  width: 100%;
+  max-width: 1400px; /* Ancho máximo más generoso para desktop */
+  margin: 0 auto;
+  /* Sin restricciones de altura - crece naturalmente */
+}
+
+/* Ajustar padding para la segunda sección */
+.hero-section-2 .hero-content {
+  padding-top: 4rem;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  font-weight: 800;
+  margin: 0 0 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--primary);
+  background: linear-gradient(135deg, #1a56db 0%, #2464eb 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 10px rgba(36, 100, 235, 0.2);
+  animation: fadeIn 1s ease-out 0.3s forwards;
+  opacity: 0;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.lead {
+  font-size: clamp(0.9375rem, 2vw, 1.125rem);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 1s ease-out 0.6s forwards;
+  opacity: 0;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+.btn-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.btn-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transition: transform var(--transition-smooth);
+}
+
+.btn-link:hover {
+  color: var(--primary-dark);
+}
+
+.btn-link:hover::after {
+  transform: scaleX(1);
+}
+
+.separator {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* Formulario de Búsqueda */
+.hero .search-box {
+  background: var(--bg-white);
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-lg);
+  margin: 1.5rem auto 1rem;
+  max-width: 1100px; /* Más ancho para desktop */
+  width: 85%; /* Más ancho pero no al 100% */
+  animation: fadeIn 1s ease-out 1s forwards;
+  opacity: 0;
+  border: 1px solid var(--border-color);
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.875rem;
+  align-items: end;
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative; /* Para posicionar el dropdown */
+}
+
+.search-field label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.search-field label svg {
+  color: var(--primary);
+  width: 18px;
+  height: 18px;
+}
+
+.search-field input,
+.search-field select {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  font-weight: 400;
+  color: var(--text-primary);
+  background: var(--bg-white);
+  transition: all var(--transition-smooth);
+  outline: none;
+}
+
+.search-field input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.search-field input:focus,
+.search-field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(36, 100, 235, 0.1);
+}
+
+.search-field input:hover,
+.search-field select:hover {
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.search-field select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.25rem center;
+  padding-right: 3rem;
+}
+
+/* Dropdown de sugerencias del Hero */
+.hero-suggestions-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: var(--shadow-md);
+  animation: slideDownHero 0.2s ease-out;
+  margin-top: -1px;
+}
+
+@keyframes slideDownHero {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.hero-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.hero-suggestion-item:hover {
+  background: var(--color-blue-light);
+  padding-left: 1.25rem;
+}
+
+.hero-suggestion-item .suggestion-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.hero-suggestion-item .suggestion-text {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.75rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  box-shadow: var(--shadow-sm);
+  min-height: 46px;
+  grid-column: span 3;
+}
+
+.search-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.search-btn:active {
+  transform: translateY(0);
+}
+
+.search-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 1400px) {
+  .search-box {
+    max-width: 95%;
+    padding: 1.75rem 2rem;
+  }
+
+  .search-grid {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .search-box {
+    padding: 1.5rem 1.5rem;
+  }
+
+  .search-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .search-btn {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero {
+    min-height: auto;
+    padding-top: 0;
+  }
+
+  .hero-content {
+    padding: 2.5rem 1.5rem 2.5rem;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(1.65rem, 5vw, 2.25rem);
+    margin-bottom: 0.875rem;
+  }
+
+  .lead {
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero .search-box {
+    padding: 1.35rem 1.35rem;
+    width: 90%;
+  }
+
+  .search-grid {
+    gap: 0.75rem;
+  }
+
+  .search-field input,
+  .search-field select {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.8125rem;
+  }
+
+  .search-field label {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding-top: 0;
+  }
+
+  .hero-content {
+    padding: 2rem 1.25rem 2rem;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(1.5rem, 6vw, 1.875rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .lead {
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero .search-box {
+    padding: 1.15rem;
+    margin: 1.15rem auto 0.75rem;
+    width: 92%;
+  }
+
+  .search-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .search-field label {
+    font-size: 0.8125rem;
+  }
+
+  .search-field input,
+  .search-field select {
+    padding: 0.75rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .search-btn {
+    width: 100%;
+    grid-column: span 1;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9375rem;
+    min-height: 50px;
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.875rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .separator {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content {
+    padding: 1.75rem 1rem 1.75rem;
+  }
+
+  .hero-content h1 {
+    font-size: 1.4rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .lead {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    margin-bottom: 0.875rem;
+  }
+
+  .hero .search-box {
+    padding: 1rem;
+    border-radius: 14px;
+    width: 90%;
+    margin: 1rem auto 0.5rem;
+  }
+
+  .search-field label {
+    font-size: 0.75rem;
+  }
+
+  .search-field label svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .search-field input,
+  .search-field select {
+    padding: 0.625rem 0.875rem;
+    font-size: 0.8125rem;
+  }
+
+  .search-btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    min-height: 46px;
+  }
+
+  .search-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero-suggestions-dropdown {
+    max-height: 200px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .hero-suggestion-item {
+    padding: 0.625rem 0.875rem;
+  }
+
+  .hero-suggestion-item:hover {
+    padding-left: 1rem;
+  }
+
+  .hero-suggestion-item .suggestion-text {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Optimización para pantallas muy grandes */
+@media (min-width: 1920px) {
+  .hero {
+    padding-top: 0;
+  }
+
+  .hero-content {
+    max-width: 1600px;
+    padding: 3.5rem 2rem 3.5rem;
+  }
+
+  .hero-section-2 .hero-content {
+    padding-top: 5rem;
+  }
+
+  .hero .search-box {
+    max-width: 1200px;
+    padding: 1.75rem 2.25rem;
+    width: 80%;
+  }
+
+  .search-grid {
+    gap: 1rem;
+  }
+
+  .search-field input,
+  .search-field select {
+    padding: 0.8rem 1.1rem;
+    font-size: 0.9375rem;
+  }
+
+  .search-btn {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    min-height: 50px;
+  }
+}
+
+/* Mobile: Ajustar transición entre secciones */
+@media (max-width: 768px) {
+  .hero-section-1::after {
+    height: 100px;
+  }
+
+  .hero-section-2::before {
+    height: 100px;
+  }
+
+  .hero-section-2 {
+    margin-top: -80px;
+    padding-top: 100px;
+  }
+
+  .hero-section-2 .hero-content {
+    padding-top: 2rem;
+  }
+}
